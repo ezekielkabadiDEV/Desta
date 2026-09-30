@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artificial Grass | Category Page Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --turf:#1f4d2b; --lawn:#6da34d; --blade:#e3efd6; --soil:#2e2620; --chalk:#f7f6f1; --line:#d9d8cf; --white:#fff;
+  --font:'Montserrat',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--soil);background:var(--chalk);line-height:1.65;font-size:16px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--lawn);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Header */
+header{background:var(--turf);color:var(--white)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
+nav{display:flex;gap:26px;font-size:14px;font-weight:500}
+nav a:hover,nav a[aria-current]{color:var(--blade)}
+nav a[aria-current]{font-weight:700}
+
+/* Hero: picture left, text right */
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pic{aspect-ratio:4/3;border-radius:6px;background:
+  repeating-linear-gradient(100deg,#5f9642 0 6px,#6da34d 6px 12px,#7cb35a 12px 18px);
+  display:flex;align-items:flex-end;padding:16px;color:var(--white);font-size:13px;font-weight:600}
+.pic span{background:rgba(31,77,43,.85);padding:4px 10px;border-radius:3px}
+.crumbs{font-size:13px;color:#6b6358;margin-bottom:12px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;font-weight:800;letter-spacing:-1.2px;color:var(--turf);margin-bottom:18px}
+.hero p{max-width:52ch;margin-bottom:14px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;font:600 14px var(--font);padding:12px 22px;border-radius:4px;border:2px solid var(--turf);background:var(--turf);color:var(--white);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--white);color:var(--turf)}
+.btn.ghost{background:transparent;color:var(--turf)}
+.btn.ghost:hover{background:var(--turf);color:var(--white)}
+
+/* Subcategory sections (repeat block) */
+.sub{padding:56px 0;border-top:1px solid var(--line)}
+.sub:nth-of-type(even){background:var(--white)}
+.sub h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.6px;color:var(--turf);margin-bottom:12px}
+.intro{max-width:70ch;margin-bottom:32px}
+
+/* Products (WooCommerce area) */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none}
+.product{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.sub:nth-of-type(even) .product{background:var(--chalk)}
+.product .thumb{aspect-ratio:1/1;background:repeating-linear-gradient(100deg,#8dbb6c 0 5px,#a0c982 5px 10px)}
+.product .thumb.t2{background:repeating-linear-gradient(100deg,#4f8a3a 0 5px,#5f9c48 5px 10px)}
+.product .thumb.t3{background:repeating-linear-gradient(100deg,#b3a26b 0 5px,#c4b47c 5px 10px)}
+.product .info{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.product h3{font-size:17px;font-weight:600}
+.product .meta{font-size:13px;color:#6b6358}
+.price{font-weight:700;color:var(--turf);margin-top:auto;padding-top:8px}
+.product .btn{margin-top:10px;text-align:center;padding:10px}
+
+.more{max-width:70ch;margin:36px 0 44px}
+.more h3{font-size:18px;font-weight:600;margin-bottom:8px}
+
+/* Carousel: past project reference */
+.car-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.car-head h3{font-size:20px;font-weight:700}
+.arrows{display:flex;gap:8px}
+.arrows button{width:42px;height:42px;border-radius:50%;border:2px solid var(--turf);background:var(--white);color:var(--turf);font:700 18px var(--font);cursor:pointer}
+.arrows button:hover{background:var(--turf);color:var(--white)}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--lawn) transparent}
+.slide{flex:0 0 min(420px,82%);scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.sub:nth-of-type(even) .slide{background:var(--chalk)}
+.slide .shot{aspect-ratio:16/10;background:repeating-linear-gradient(100deg,#5f9642 0 7px,#79ae57 7px 14px)}
+.slide .shot.s2{background:repeating-linear-gradient(100deg,#3f7a32 0 7px,#54923f 7px 14px)}
+.slide .shot.s3{background:repeating-linear-gradient(100deg,#9cc57d 0 7px,#b0d493 7px 14px)}
+.slide .cap{padding:16px 18px}
+.slide h4{font-size:16px;font-weight:600}
+.slide p{font-size:14px;color:#5d554b;margin-top:4px}
+
+footer{background:var(--soil);color:#cfc8bd;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}
+  .products{grid-template-columns:1fr}
+  nav{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">YourBrand</a>
+    <nav aria-label="Main">
+      <a href="#" aria-current="page">Artificial Grass</a>
+      <a href="#">Category 2</a>
+      <a href="#">Category 3</a>
+      <a href="#">Category 4</a>
+      <a href="#">Category 5</a>
+      <a href="#">Category 6</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: picture + description -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="pic" role="img" aria-label="Artificial grass lawn"><span>Replace with category image</span></div>
+      <div>
+        <p class="crumbs">Home / Artificial Grass</p>
+        <h1>Artificial Grass</h1>
+        <p>Write the main category description here. Explain what this category covers, who it is for, and why customers should choose your products.</p>
+        <p>Add a second paragraph if needed. This text is editable from the WordPress category description field.</p>
+        <div class="jump">
+          <a class="btn" href="#sub-1">Garden Lawns</a>
+          <a class="btn ghost" href="#sub-2">Sports Turf</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBCATEGORY 1.1 (this block repeats for every subcategory) -->
+  <section class="sub" id="sub-1">
+    <div class="wrap">
+      <h2>Garden Lawns</h2>
+      <p class="intro">Short description of this subcategory that appears before the products. Explain what it is and who it suits.</p>
+
+      <ul class="products" aria-label="Garden Lawns products">
+        <li class="product">
+          <div class="thumb"></div>
+          <div class="info">
+            <h3>Product name one</h3>
+            <span class="meta">30mm pile height</span>
+            <span class="price">$24.00 / m²</span>
+            <a class="btn" href="#">Add to cart</a>
+          </div>
+        </li>
+        <li class="product">
+          <div class="thumb t2"></div>
+          <div class="info">
+            <h3>Product name two</h3>
+            <span class="meta">35mm pile height</span>
+            <span class="price">$28.00 / m²</span>
+            <a class="btn" href="#">Add to cart</a>
+          </div>
+        </li>
+        <li class="product">
+          <div class="thumb t3"></div>
+          <div class="info">
+            <h3>Product name three</h3>
+            <span class="meta">40mm pile height</span>
+            <span class="price">$32.00 / m²</span>
+            <a class="btn" href="#">Add to cart</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="more">
+        <h3>More about Garden Lawns</h3>
+        <p>Additional description goes here: installation notes, care tips, warranty, or how to choose between the products above.</p>
+      </div>
+
+      <div class="carousel">
+        <div class="car-head">
+          <h3>Past project reference</h3>
+          <div class="arrows">
+            <button type="button" data-dir="-1" aria-label="Previous">&#8592;</button>
+            <button type="button" data-dir="1" aria-label="Next">&#8594;</button>
+          </div>
+        </div>
+        <div class="track" tabindex="0" aria-label="Garden Lawns past projects">
+          <article class="slide"><div class="shot"></div><div class="cap"><h4>Project title one</h4><p>Short description of this completed project.</p></div></article>
+          <article class="slide"><div class="shot s2"></div><div class="cap"><h4>Project title two</h4><p>Short description of this completed project.</p></div></article>
+          <article class="slide"><div class="shot s3"></div><div class="cap"><h4>Project title three</h4><p>Short description of this completed project.</p></div></article>
+          <article class="slide"><div class="shot"></div><div class="cap"><h4>Project title four</h4><p>Short description of this completed project.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBCATEGORY 1.2 (same pattern) -->
+  <section class="sub" id="sub-2">
+    <div class="wrap">
+      <h2>Sports Turf</h2>
+      <p class="intro">Short description of this subcategory that appears before the products. Explain what it is and who it suits.</p>
+
+      <ul class="products" aria-label="Sports Turf products">
+        <li class="product">
+          <div class="thumb t2"></div>
+          <div class="info">
+            <h3>Product name one</h3>
+            <span class="meta">Multi-sport, 40mm</span>
+            <span class="price">$36.00 / m²</span>
+            <a class="btn" href="#">Add to cart</a>
+          </div>
+        </li>
+        <li class="product">
+          <div class="thumb"></div>
+          <div class="info">
+            <h3>Product name two</h3>
+            <span class="meta">Football, 50mm</span>
+            <span class="price">$42.00 / m²</span>
+            <a class="btn" href="#">Add to cart</a>
+          </div>
+        </li>
+        <li class="product">
+          <div class="thumb t3"></div>
+          <div class="info">
+            <h3>Product name three</h3>
+            <span class="meta">Putting green, 15mm</span>
+            <span class="price">$38.00 / m²</span>
+            <a class="btn" href="#">Add to cart</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="more">
+        <h3>More about Sports Turf</h3>
+        <p>Additional description goes here: performance ratings, base preparation, and maintenance for sports surfaces.</p>
+      </div>
+
+      <div class="carousel">
+        <div class="car-head">
+          <h3>Past project reference</h3>
+          <div class="arrows">
+            <button type="button" data-dir="-1" aria-label="Previous">&#8592;</button>
+            <button type="button" data-dir="1" aria-label="Next">&#8594;</button>
+          </div>
+        </div>
+        <div class="track" tabindex="0" aria-label="Sports Turf past projects">
+          <article class="slide"><div class="shot s2"></div><div class="cap"><h4>Project title one</h4><p>Short description of this completed project.</p></div></article>
+          <article class="slide"><div class="shot"></div><div class="cap"><h4>Project title two</h4><p>Short description of this completed project.</p></div></article>
+          <article class="slide"><div class="shot s3"></div><div class="cap"><h4>Project title three</h4><p>Short description of this completed project.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; YourBrand. All rights reserved.</span>
+    <span>Contact &middot; Shipping &middot; Returns</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.carousel').forEach(function(c){
+  var track = c.querySelector('.track');
+  c.querySelectorAll('.arrows button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var step = track.querySelector('.slide').offsetWidth + 20;
+      track.scrollBy({left: step * Number(b.dataset.dir), behavior: 'smooth'});
+    });
+  });
+});
+</script>
+</body>
+</html>
